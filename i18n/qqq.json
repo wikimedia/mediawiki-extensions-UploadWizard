@@ -82,6 +82,7 @@
 	"mwe-upwiz-multi-file-select2": "Instructions that appear when the user can select multiple files to upload.\n* $1 - the maximum number of files that can be selected",
 	"mwe-upwiz-uploading": "Status message while upload is ongoing.\n{{Identical|Uploading}}",
 	"mwe-upwiz-queued": "Status message once upload is done and queued on the server",
+	"mwe-upwiz-checking-duplicates": "Status message shown for a file while looking for existing files with the same content, before uploading it.",
 	"mwe-upwiz-assembling": "Status message while server assembles the uploaded chunks",
 	"mwe-upwiz-fetching": "Status message while server fetches the file from stash, before publishing it",
 	"mwe-upwiz-publish": "Status message while server publishes file from stash",

@@ -1,6 +1,48 @@
 ( function () {
 	const NS_FILE = mw.config.get( 'wgNamespaceIds' ).file;
 
+	// Larger files aren't checked for duplicates before uploading, as computing their hash needs
+	// the whole file in memory twice; the server still checks them after uploading
+	const MAX_DUPLICATE_CHECK_SIZE = 50 * 1024 * 1024;
+
+	// Hash one file at a time, so that simultaneous uploads don't add up in memory
+	let hashing = Promise.resolve();
+
+	/**
+	 * Compute the SHA-1 hash of a file.
+	 *
+	 * @param {Blob} file
+	 * @return {Promise<string>} Hexadecimal SHA-1 hash
+	 */
+	function getSha1( file ) {
+		const sha1 = hashing.then( async () => {
+			const digest = await window.crypto.subtle.digest( 'SHA-1', await file.arrayBuffer() );
+			return Array.from( new Uint8Array( digest ), ( byte ) => byte.toString( 16 ).padStart( 2, '0' ) ).join( '' );
+		} );
+		hashing = sha1.catch( () => {} );
+		return sha1;
+	}
+
+	/**
+	 * Find files with the given SHA-1 hash.
+	 *
+	 * @param {mw.Api} api
+	 * @param {string} sha1 Hexadecimal SHA-1 hash
+	 * @return {Promise<Object>} File description URLs by title
+	 */
+	function findFilesBySha1( api, sha1 ) {
+		return Promise.resolve( api.get( {
+			action: 'query',
+			list: 'allimages',
+			aisha1: sha1,
+			aiprop: 'url',
+			formatversion: 2
+		} ) ).then( ( data ) => ( data.query.allimages || [] ).reduce( ( files, image ) => {
+			files[ image.title ] = image.descriptionurl;
+			return files;
+		}, {} ) );
+	}
+
 	/**
 	 * @class
 	 * @param {mw.UploadWizardUpload} upload
@@ -44,10 +86,51 @@
 	mw.ApiUploadHandler.prototype.start = function () {
 		this.upload.setTransportProgress( 0.0 );
 
-		return this.submit().then(
-			this.setTransported.bind( this ),
-			this.setTransportError.bind( this )
-		);
+		return $.when( this.findDuplicates() ).then( ( duplicates ) => {
+			// The upload may have been removed while its hash was being computed
+			if ( this.upload.state === 'aborted' ) {
+				return;
+			}
+			if ( duplicates ) {
+				// No override button without an API result to continue from: it's only shown for
+				// foreign duplicates, which aren't looked for here
+				this.setDuplicateError( 'duplicate', null, duplicates, {} );
+				return;
+			}
+			return this.submit().then(
+				this.setTransported.bind( this ),
+				this.setTransportError.bind( this )
+			);
+		} );
+	};
+
+	/**
+	 * Look for existing files with the same content on this wiki before uploading (T389222).
+	 * The server checks for duplicates after uploading as well, also in foreign file
+	 * repositories, this only saves uploading them. Foreign file repositories like Wikimedia
+	 * Commons aren't queried from the browser, as they couldn't tell these requests apart.
+	 *
+	 * @return {Promise<Object|null>} Duplicates' description URLs by title, or null if there are
+	 *  none or they couldn't be looked for
+	 */
+	mw.ApiUploadHandler.prototype.findDuplicates = async function () {
+		const file = this.upload.file;
+		if (
+			this.isIgnoredWarning( 'duplicate' ) ||
+			!( file instanceof Blob ) ||
+			file.size > MAX_DUPLICATE_CHECK_SIZE ||
+			!( window.crypto && window.crypto.subtle )
+		) {
+			return null;
+		}
+
+		try {
+			this.upload.ui.setStatus( 'mwe-upwiz-checking-duplicates' );
+			const duplicates = await findFilesBySha1( this.api, await getSha1( file ) );
+			return Object.keys( duplicates ).length ? duplicates : null;
+		} catch ( e ) {
+			return null;
+		}
 	};
 
 	/**
@@ -227,7 +310,8 @@
 	 * Helper function to generate existing duplicate errors in a possibly collapsible list.
 	 *
 	 * @param {string} code Warning code, should have matching strings in .i18n.php
-	 * @param {Object} result The API result in parsed JSON form
+	 * @param {Object|null} result The API result in parsed JSON form, or null if local duplicates
+	 *  were found before uploading
 	 * @param {Object} localDuplicates Array of [duplicate filenames => local url]
 	 * @param {Object} foreignDuplicates Array of [duplicate filenames => foreign url]
 	 * @param {number} unknownAmount Amount of unknown filenames (e.g. revdeleted)
