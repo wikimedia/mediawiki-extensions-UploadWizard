@@ -267,5 +267,10 @@ $specialPageAliases['zh-hans'] = [
 
 /** Traditional Chinese (中文（繁體）) */
 $specialPageAliases['zh-hant'] = [
-	'UploadWizard' => [ '上載精靈' ],
+	'UploadWizard' => [ '上傳精靈', '上傳嚮導' ],
+];
+
+/** Chinses (Hong Kong) (中文（香港）) */
+$specialPageAliases['zh-hk'] = [
+	'UploadWizard' => [ '上載精靈', '上載嚮導' ],
 ];
