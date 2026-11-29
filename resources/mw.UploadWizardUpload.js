@@ -323,26 +323,63 @@
 	 * Image info is obtained from various different API methods
 	 * This may overwrite metadata obtained from FileReader.
 	 *
+	 * `this.imageinfo.metadata` is built from `commonmetadata`, the EXIF-keyed
+	 * metadata of every file format. The raw `metadata` is format-specific
+	 * (e.g. nested under `media-metadata` for WebP) and is ignored (T446503).
+	 *
 	 * @param {Object} imageinfo JSON object obtained from API result.
 	 */
 	mw.UploadWizardUpload.prototype.extractImageInfo = function ( imageinfo ) {
 		for ( const key in imageinfo ) {
-			// we get metadata as list of key-val pairs; convert to object for easier lookup. Assuming that EXIF fields are unique.
-			if ( key === 'metadata' ) {
-				if ( this.imageinfo.metadata === undefined ) {
-					this.imageinfo.metadata = {};
-				}
-				if ( imageinfo.metadata && imageinfo.metadata.length ) {
-					imageinfo.metadata.forEach( ( pair ) => {
-						if ( pair !== undefined ) {
-							this.imageinfo.metadata[ pair.name.toLowerCase() ] = pair.value;
-						}
-					} );
-				}
-			} else {
+			if ( key === 'commonmetadata' ) {
+				this.imageinfo.metadata = Object.assign(
+					this.imageinfo.metadata || {},
+					mw.UploadWizardUpload.flattenMetadata( imageinfo[ key ], true )
+				);
+			} else if ( key !== 'metadata' ) {
 				this.imageinfo[ key ] = imageinfo[ key ];
 			}
 		}
+	};
+
+	/**
+	 * Convert API metadata, a list of `{ name, value }` pairs, into an object, recursively.
+	 *
+	 * @param {Object[]} pairs
+	 * @param {boolean} [lowercase] Lowercase the top-level names
+	 * @return {Object}
+	 */
+	mw.UploadWizardUpload.flattenMetadata = function ( pairs, lowercase ) {
+		const result = {};
+		( pairs || [] ).forEach( ( pair ) => {
+			if ( pair ) {
+				const name = lowercase ? pair.name.toLowerCase() : pair.name;
+				result[ name ] = Array.isArray( pair.value ) ?
+					mw.UploadWizardUpload.flattenMetadata( pair.value ) :
+					pair.value;
+			}
+		} );
+		return result;
+	};
+
+	/**
+	 * Get a single string from a metadata value that may be multilingual
+	 * (`{ 'x-default': …, de: …, _type: 'lang' }`).
+	 *
+	 * @param {string|Object|undefined} value
+	 * @return {string|undefined} The default, user language or first translation
+	 */
+	mw.UploadWizardUpload.getMetadataText = function ( value ) {
+		if ( value === null || typeof value !== 'object' ) {
+			return value;
+		}
+		// eslint-disable-next-line no-underscore-dangle
+		if ( value._type !== 'lang' ) {
+			return undefined;
+		}
+		const lang = mw.config.get( 'wgUserLanguage' );
+		const first = Object.keys( value ).find( ( key ) => key !== '_type' );
+		return value[ 'x-default' ] || value[ lang ] || value[ first ];
 	};
 
 	/**

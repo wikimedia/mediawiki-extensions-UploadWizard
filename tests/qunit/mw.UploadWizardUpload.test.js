@@ -57,6 +57,48 @@
 		assert.strictEqual( upload.getBasename(), '', 'Nonsensical path is just removed' );
 	} );
 
+	QUnit.test( 'extractImageInfo reads commonmetadata', ( assert ) => {
+		const upload = createUpload( 'file.webp' );
+		upload.imageinfo.metadata = { orientation: 6 };
+		upload.extractImageInfo( {
+			width: 640,
+			metadata: [
+				{ name: 'width', value: 640 },
+				{ name: 'media-metadata', value: [
+					{ name: 'DateTimeOriginal', value: '2026:01:02 03:04:05' }
+				] }
+			],
+			commonmetadata: [
+				{ name: 'DateTimeOriginal', value: '2026:01:02 03:04:05' },
+				{ name: 'GPSLatitude', value: 52.5 },
+				{ name: 'ImageDescription', value: [
+					{ name: 'de', value: 'Hallo' },
+					{ name: 'x-default', value: 'Hello' },
+					{ name: '_type', value: 'lang' }
+				] }
+			]
+		} );
+		assert.deepEqual( upload.imageinfo.metadata, {
+			orientation: 6,
+			datetimeoriginal: '2026:01:02 03:04:05',
+			gpslatitude: 52.5,
+			imagedescription: { de: 'Hallo', 'x-default': 'Hello', _type: 'lang' }
+		}, 'commonmetadata is flattened recursively, raw metadata is ignored' );
+		assert.strictEqual( upload.imageinfo.width, 640, 'Other keys are copied' );
+		assert.false( 'commonmetadata' in upload.imageinfo, 'commonmetadata is not copied verbatim' );
+	} );
+
+	QUnit.test( 'getMetadataText', ( assert ) => {
+		const getMetadataText = mw.UploadWizardUpload.getMetadataText;
+		mw.config.set( 'wgUserLanguage', 'fr' );
+		assert.strictEqual( getMetadataText( 'Plain' ), 'Plain', 'Plain string' );
+		assert.strictEqual( getMetadataText( undefined ), undefined, 'Missing value' );
+		assert.strictEqual( getMetadataText( { de: 'Hallo', 'x-default': 'Hello', _type: 'lang' } ), 'Hello', 'Default language' );
+		assert.strictEqual( getMetadataText( { de: 'Hallo', fr: 'Bonjour', _type: 'lang' } ), 'Bonjour', 'User language' );
+		assert.strictEqual( getMetadataText( { _type: 'lang', de: 'Hallo' } ), 'Hallo', 'First translation' );
+		assert.strictEqual( getMetadataText( { 0: 'a', _type: 'ol' } ), undefined, 'Not multilingual' );
+	} );
+
 	QUnit.test( 'setError shows retry button on http error', ( assert ) => {
 		const upload = createUpload( 'file.png' );
 		upload.setError( 'http', 'Network failure' );

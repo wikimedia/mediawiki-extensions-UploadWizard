@@ -785,8 +785,8 @@
 			if ( this.upload.imageinfo.metadata ) {
 				const metadata = this.upload.imageinfo.metadata;
 				[ 'datetimeoriginal', 'datetimedigitized', 'datetime', 'date' ].some( ( propName ) => {
-					const dateInfo = metadata[ propName ];
-					if ( dateInfo ) {
+					const dateInfo = mw.UploadWizardUpload.getMetadataText( metadata[ propName ] );
+					if ( typeof dateInfo === 'string' ) {
 						const matches = dateInfo.trim().match( yyyyMmDdRegex );
 						if ( matches ) {
 							const timeMatches = dateInfo.trim().match( timeRegex );
@@ -872,7 +872,7 @@
 			) {
 				const m = this.upload.imageinfo.metadata;
 				let descText = this.upload.file.description ||
-					( m && m.imagedescription && m.imagedescription[ 0 ] && m.imagedescription[ 0 ].value );
+					( m && mw.UploadWizardUpload.getMetadataText( m.imagedescription ) );
 
 				if ( descText ) {
 					// strip out any HTML tags
