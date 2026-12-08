@@ -279,7 +279,7 @@
 	"mwe-upwiz-error-title-blank": "عنوان الزامی است",
 	"mwe-upwiz-error-title-too-long": "این عنوان خیلی طولانی است.\nلطفاً مطمئن شوید که این عنوان حداکثر $1 {{PLURAL:$1|بایت}} باشد.",
 	"mwe-upwiz-error-title-too-short": "این عنوان خیلی کوتاه است.\nلطفاً مطمئن شوید که این عنوان حداقل $1 {{PLURAL:$1|بایت}} باشد.",
-	"mwe-upwiz-error-title-too-few-characters": "این عنوان خیلی کوتاه است.\nلطفاً مطمئن شوید که این عنوان حداقل $1 {{PLURAL:$1|کاراکتر}} داشته باشد.",
+	"mwe-upwiz-error-title-too-few-characters": "این عنوان خیلی کوتاه است.\nلطفاً مطمئن شوید که این عنوان دست‌کم $1 {{PLURAL:$1|نویسه}} داشته باشد.",
 	"mwe-upwiz-error-caption-blank": "زیرنویس الزامی است",
 	"mwe-upwiz-error-description-blank": "توضیح الزامی است",
 	"mwe-upwiz-error-bad-captions": "مشکلاتی با بعضی از زیرنویس‌ها وجود دارد.",

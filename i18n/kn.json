@@ -8,7 +8,8 @@
 			"VASANTH S.N.",
 			"Vikashegde",
 			"Yogesh",
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
 	"uploadwizard": "ಅಪ್ಲೋಡ್ ವಿಸಾರ್ಡ್",
@@ -63,9 +64,11 @@
 	"mwe-upwiz-almost-finished": "ಕಡತಗಳನ್ನು ಸಂಸ್ಕರಿಸಲಾಗುತ್ತಿದೆ...",
 	"mwe-upwiz-finished": "ಮುಗಿದಿದೆ!",
 	"mwe-upwiz-source-thirdparty-accept": "ಸರಿ",
+	"mwe-upwiz-patent-dialog-link-warranty": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
+	"mwe-upwiz-patent-dialog-link-license": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
 	"mwe-upwiz-copied-metadata": "ಯಶಸ್ವಿಯಾಗಿ ನಕಲಿಸಲಾಗಿದೆ",
 	"mwe-upwiz-desc": "ವಿವರಣೆ",
-	"mwe-upwiz-title": "ಚಿತ್ರದ ಶೀರ್ಷಿಕೆ",
+	"mwe-upwiz-title": "ಶೀರ್ಷಿಕೆ",
 	"mwe-upwiz-date-created": "ದಿನಾಂಕ",
 	"mwe-upwiz-select-date": "ಒಂದು ದಿನಾಂಕ ಆಯ್ಕೆಮಾಡಿ",
 	"mwe-upwiz-location": "ಪ್ರದೇಶ",
