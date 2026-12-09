@@ -87,7 +87,7 @@
 	"mwe-upwiz-upload-count": "{{PLURAL:$1|Отпремљена је $1 од $2 {{PLURAL:$2|датотеке|датотеке|датотека}}|Отпремљене су $1 од $2 {{PLURAL:$2|датотеке|датотеке|датотека}}|Отпремљено је $1 од $2 {{PLURAL:$2|датотеке|датотеке|датотека}}}}",
 	"mwe-upwiz-almost-finished": "Обрада датотека...",
 	"mwe-upwiz-finished": "Завршено!",
-	"mwe-upwiz-deeds-intro": "Сви медији отпремљени на {{SITENAME}} су слободни за све да се користе и деле било где на интернету и ван њега. Да би се постарали да {{PLURAL:$1|рад који|радове које}} отпремате {{PLURAL:$1|је заиста слободан|су заиста слободни}} молимо пружите следеће информације.",
+	"mwe-upwiz-deeds-intro": "Сви медији отпремљени на {{SITENAME}} су слободни за све да се користе и деле било где на интернету и ван њега. Да би се постарали да {{PLURAL:$1|је рад који|су радови које}} отпремате {{PLURAL:$1|заиста слободан|заиста слободни}} молимо пружите следеће информације.",
 	"mwe-upwiz-source-ownwork-label": "{{PLURAL:$1|Ово је мој рад и свако може слободно да га користи|Ово су моји радови и свако може слободно да их користи}}.",
 	"mwe-upwiz-source-ownwork-cc-by-sa-4.0-explain": "(Свако може да користи, дели или мења {{PLURAL:$1|ово дело|ова дела}}, све док ме наводе као аутора и деле изведена дела под истом лиценцом.)",
 	"mwe-upwiz-source-ownwork-cc-by-sa-3.0-explain": "(Свако може да користи, дели или мења {{PLURAL:$1|1=ово дело|ова дела}}, све док ме наводе као аутора и деле изведена дела под истом лиценцом.)",
@@ -274,7 +274,7 @@
 	"mwe-upwiz-license-cc-by-sa-2.0-text": "Creative Commons Ауторство-Делити под истим условима 2.0 (CC BY-SA 2.0) $3 [$2 сазнајте више]",
 	"mwe-upwiz-license-cc-by-2.0-text": "Creative Commons Ауторство 2.0 (CC BY 2.0) $3 [$2 сазнајте више]",
 	"mwe-upwiz-license-cc-zero-text": "Creative Commons CC0 (CC0) $3 [$2 сазнајте више]",
-	"mwe-upwiz-license-custom": "Унесите другу лиценцу",
+	"mwe-upwiz-license-custom": "Друга лиценца",
 	"mwe-upwiz-license-custom-explain": "Мора садржати ваљану [$2 ознаку ауторског права] у одговарајућем шаблону као нпр. <nowiki>{{</nowiki>Cc-by-2.0<nowiki>}}</nowiki>",
 	"mwe-upwiz-license-custom-pd": "Наведите конкретну ознаку ауторског права, ако је могуће.",
 	"mwe-upwiz-license-custom-pd-explain": "Мора садржати ваљану [$2 ознаку ауторског права] у одговарајућем шаблону као нпр. <nowiki>{{</nowiki>Pd-old-70<nowiki>}}</nowiki>",
@@ -364,8 +364,8 @@
 	"campaigns": "Кампање Помоћника за отпремање",
 	"mwe-upload-campaigns-pagination-next": "Следећа страница",
 	"mwe-upload-campaigns-list-title": "Списак кампањи отпремања",
-	"mwe-upwiz-upload-comment-own-work": "Отпремљен сопствени рад Водичем за отпремање",
-	"mwe-upwiz-upload-comment-third-party": "Отпремљен рад $1 из $2 Водичем за отпремање",
+	"mwe-upwiz-upload-comment-own-work": "{{GENDER:$1|Отпремљен}} сопствени рад Водичем за отпремање",
+	"mwe-upwiz-upload-comment-third-party": "{{GENDER:$3|Отпремљен}} рад $1 из $2 Водичем за отпремање",
 	"mwe-upwiz-metadata-notice-header": "Лични подаци",
 	"mwe-upwiz-metadata-notice-description": "EXIF метаподаци у овој датотеци можда садрже локацију или друге личне податке које камера аутоматски додаје. [https://commons.wikimedia.org/wiki/Special:MyLanguage/Commons:Exif Сазнајте више] како да уредите или уклоните EXIF метаподатке."
 }
