@@ -33,7 +33,8 @@
 			"Umherirrender",
 			"Verdy p",
 			"Yekrats",
-			"Ата"
+			"Ата",
+			"Srf123"
 		]
 	},
 	"uploadwizard": "{{doc-special|UploadWizard}}\nUploadWizard is a wizard to upload multimedia files to a MediaWiki website.\nFor more information, see [[mw:UploadWizard]].",
@@ -187,7 +188,7 @@
 	"mwe-upwiz-copy-caption-label": "Label for checkbox to copy captions from the first upload to other uploads.",
 	"mwe-upwiz-copy-description-label": "Label for checkbox to copy descriptions from the first upload to other uploads.",
 	"mwe-upwiz-copy-date-label": "Label for checkbox to copy date from the first upload to other uploads.",
-	"mwe-upwiz-copy-categories-label": "Label for checkbox to copy categories from the first upload to other uploads.",
+	"mwe-upwiz-copy-categories-label": "Label for checkbox to copy categories from the first upload to other uploads.\n\n{{Identical|Category}}",
 	"mwe-upwiz-copy-location-label": "Label for checkbox to copy location from the first upload to other uploads.",
 	"mwe-upwiz-copy-other-label": "Label for checkbox to copy other information from the first upload to other uploads.",
 	"mwe-upwiz-copy-statements-depicts": "Label for checkbox to copy depicts statements from the first upload to other uploads.",
