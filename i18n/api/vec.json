@@ -1,0 +1,24 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-flickrblacklist-summary": "Vałida un URL de Flickr doparando l’ID utensa (NSID) par ła lista de bloco.",
+	"apihelp-flickrblacklist-extended-description": "Se doparà co l’opsion <var>list</var>, el torna tuti i ID inte ła lista de bloco.",
+	"apihelp-flickrblacklist-param-url": "L’URL de Flickr da controłar.",
+	"apihelp-flickrblacklist-param-list": "Se inpostà, vien tornà ła lista de bloco conpleta. No se połe doparar insieme a $1url.",
+	"apihelp-flickrblacklist-example-1": "Controła un URL rispeto a ła lista de bloco",
+	"apihelp-flickrblacklist-example-2": "Torna tuta ła lista de bloco",
+	"apihelp-query+allcampaigns-summary": "Ełenca tute łe canpanje de ła Prosedura guidà de cargamento.",
+	"apihelp-query+allcampaigns-param-enabledonly": "Ełenca soło łe canpanje abiłità.",
+	"apihelp-query+allcampaigns-param-limit": "Nùmaro de canpanje da tornar.",
+	"apihelp-query+allcampaigns-example-1": "Ełenca łe canpanje abiłità",
+	"apihelp-mediadetection-summary": "Torna ła probabiłità che l’imàjine tenporànea raprezentà da filekey fornìa ła sia un logo",
+	"apihelp-mediadetection-param-filename": "Nome de ła pàjina del file",
+	"apihelp-mediadetection-param-filekey": "<var>filekey</var> tornà da ła richiesta API <kbd>stash</kbd>",
+	"apihelp-mediadetection-example-filename": "Torna ła probabiłità che l’imàjine raprezentà dal nome de file fornìo ła sia un logo",
+	"apihelp-mediadetection-example-filekey": "Torna ła probabiłità che l’imàjine tenporànea raprezentà da filekey fornìa ła sia un logo",
+	"apierror-mediadetection-no-valid-thumbnail": "No eziste na miniadura par l’imàjine e no se połe inviarła al clasifegador",
+	"apierror-mediadetection-invalid-mime-type": "Endpoint API mìa disponìbiłe par sto tipo de file: i tipi consentìi i xe image/jpeg, image/gif, image/png e image/bmp"
+}
