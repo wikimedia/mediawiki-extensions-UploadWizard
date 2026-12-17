@@ -1,10 +1,12 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"uploadwizard": "اپ لوڈ کرݨ دا جادو",
+	"uploadwizard-desc": "اپ لوڈ وزرڈ، ملٹی میڈیا اپ لوڈ کرݨ کیتے ورتکار دوست اوزار",
 	"tag-uploadwizard": "اپ لوڈ کرݨ دا جادو",
 	"api-error-aborted": "اپ لوڈ ڈھیہ پیا۔",
 	"mwe-upwiz-step-tutorial": "سکھو",
@@ -42,6 +44,7 @@
 	"mwe-upwiz-upload": "اپلوڈ",
 	"mwe-upwiz-file-some-failed": "کجھ اپ لوڈاں ناکام تھیاں۔",
 	"mwe-upwiz-next-file-despite-failures": "ہرو بھرو جاری رکھو",
+	"mwe-upwiz-upload-count": "$2 وچوں $1 {{PLURAL:$2|فائل|فائلاں}} اپ لوڈ تھئیاں",
 	"mwe-upwiz-progressbar-uploading": "اپ لوڈ تھیندا پئے",
 	"mwe-upwiz-finished": "ختم!",
 	"mwe-upwiz-source-ownwork-origin-option-others-unknown": "میکوں پک کائنی",
@@ -68,6 +71,11 @@
 	"mwe-upwiz-location-lon": "طول البلد",
 	"mwe-upwiz-location-alt": "عرض البلد",
 	"mwe-upwiz-location-heading": "سرخی",
+	"mwe-upwiz-upload-error-bad-filename-extension": "ایہ وکی او فائل ناں قبول کائنی کریندی جیہڑے \".$1\" ایکسٹینشن تے مکدن۔",
+	"mwe-upwiz-upload-error-bad-filename-no-extension": "ایں وکی کوں چاہیدا ہے جو فائلاں دی ایکسٹینشن ہووے — جیویں فائل ناں دے اخیر تے \".JPG\"۔",
+	"mwe-upwiz-upload-error-duplicate-filename-error": "تُساں پہلے ای فائل \"$1\" اپ لوڈ کریندے پئے ہو۔",
+	"mwe-upwiz-upload-error-duplicate": "ایہ فائل پہلے ای ایں وکی تے اپ لوڈ تھی چکی ہے۔",
+	"mwe-upwiz-upload-error-duplicate-archive": "ایہ فائل پہلے ای ایں وکی تے اپ لوڈ تھی چکی ہئی، پر بعد وچ مٹا ݙتی ڳئی۔",
 	"mwe-upwiz-upload-error-stashed-anyway": "ہرُو بھرُو اپ لوڈ کروں؟",
 	"mwe-upwiz-ok": "ٹھیک ہے",
 	"mwe-upwiz-next": "اڳلا",
@@ -94,6 +102,7 @@
 	"mwe-upwiz-campaign-no-uploads-yet": "اجݨ کوئی اپ لوڈاں کائنی!",
 	"mwe-upwiz-license-misc": "متفرق وجوہات",
 	"mwe-upwiz-license-custom-preview": "پیشگی ݙکھالا",
+	"mwe-upwiz-user-blacklisted": "افسوس، ایں $1 کھاتے توں کوئی تصویر ایں سائٹ تے اپ لوڈ کائنی تھی سڳدی۔",
 	"mwe-upwiz-categories": "ونکی",
 	"mwe-upwiz-subhead-alt-upload": "واپس پراݨی شکل تے ون٘ڄو",
 	"mwe-upwiz-feedback-prompt": "فیڈ بیک ݙیوو",
@@ -107,6 +116,7 @@
 	"mwe-upwiz-prefs-license-name": "مصنف ناں",
 	"mwe-upwiz-prefs-license-own": "آپݨاں کم ـ $1",
 	"mwe-upload-campaigns-pagination-next": "اڳلا ورقہ",
+	"mwe-upload-campaigns-list-title": "اپ لوڈ مہمات دی تندیر",
 	"mwe-upwiz-mv-cta-dismiss": "مکاؤ",
 	"mwe-upwiz-metadata-notice-header": "ذاتی ڈیٹا"
 }
