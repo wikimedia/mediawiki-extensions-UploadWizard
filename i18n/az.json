@@ -57,6 +57,7 @@
 	"mwe-upwiz-multi-file-select2": "Yükləmək istədiyiniz faylları seçin. Shift düyməsini basılı saxlayın və eyni anda birdən çox fayl seçmək üçün klikləyin. Siz yükləmək maksimum $1 ədəd {{PLURAL:$1|fayl}} seçə bilərsiniz.",
 	"mwe-upwiz-uploading": "Yüklənir…",
 	"mwe-upwiz-queued": "Növbəyə alındı…",
+	"mwe-upwiz-checking-duplicates": "Dublikatlar yoxlanılır…",
 	"mwe-upwiz-assembling": "Birləşdirilir…",
 	"mwe-upwiz-fetching": "Əldə edilir…",
 	"mwe-upwiz-publish": "Yayımlanır…",

@@ -76,6 +76,7 @@
 	"mwe-upwiz-multi-file-select2": "Wähle die Dateien aus, die du hochladen möchtest. Halte die Shift-Taste gedrückt und klicke, um mehrere Dateien auf einmal auszuwählen. Du kannst bis zu {{PLURAL:$1|eine Datei|$1 Dateien}} zum Hochladen auswählen.",
 	"mwe-upwiz-uploading": "Lade hoch …",
 	"mwe-upwiz-queued": "In der Warteschlange …",
+	"mwe-upwiz-checking-duplicates": "Auf Duplikate prüfen …",
 	"mwe-upwiz-assembling": "Verarbeite …",
 	"mwe-upwiz-fetching": "Wird abgerufen...",
 	"mwe-upwiz-publish": "Veröffentliche …",
