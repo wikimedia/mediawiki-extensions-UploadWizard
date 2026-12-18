@@ -66,6 +66,7 @@
 	"mwe-upwiz-multi-file-select2": "Vælg de filer, du vil uploade. Hold Shift-tasten nede, og klik for at vælge flere filer på én gang. Du kan vælge op til $1 {{PLURAL:$1|fil|filer}} at uploade.",
 	"mwe-upwiz-uploading": "Overfører…",
 	"mwe-upwiz-queued": "I kø…",
+	"mwe-upwiz-checking-duplicates": "Tjekker for dubletter…",
 	"mwe-upwiz-assembling": "Samler…",
 	"mwe-upwiz-fetching": "Henter...",
 	"mwe-upwiz-publish": "Offentliggør…",

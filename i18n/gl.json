@@ -57,6 +57,7 @@
 	"mwe-upwiz-multi-file-select2": "Selecciona os ficheiros que queiras subir. Mantén pulsada a tecla Maiúscula e fai clic para seleccionares varios ficheiros á vez. Podes seleccionar ata $1 {{PLURAL:$1|ficheiro|ficheiros}}.",
 	"mwe-upwiz-uploading": "Subindo…",
 	"mwe-upwiz-queued": "Na cola…",
+	"mwe-upwiz-checking-duplicates": "Comprobando os duplicados…",
 	"mwe-upwiz-assembling": "Montando…",
 	"mwe-upwiz-fetching": "Recuperando…",
 	"mwe-upwiz-publish": "Publicando…",
