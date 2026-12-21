@@ -17,6 +17,8 @@
 	"group-upwizcampeditors": "Upload Wizard مہم دے مدیر",
 	"group-upwizcampeditors-member": "{{GENDER:$1|Upload Wizard مہم دا مدیر}}",
 	"grouppage-upwizcampeditors": "{{ns:project}}:Upload Wizard مہم دے مدیر",
+	"group-upwizcampeditors.css": "/* اتھاں رکھی CSS صرف اپ لوڈ وزرڈ مہم دے مدوناں کوں متاثر کریسی */",
+	"group-upwizcampeditors.js": "/* اتھاں رکھی JS صرف اپ لوڈ وزرڈ مہم دے مدوناں کوں متاثر کریسی */",
 	"api-error-parsererror": "سرور ہک غلط JSON دستاویز نال جواب ݙتا۔ اے API دا مسئلہ تھی سڳدے، یا تساں ہک پراکسی سرور ورت سڳدے ہو جیڑھا تہاکوں فائلاں اپ لوڈ کرݨ توں روکیندے۔",
 	"api-error-aborted": "اپ لوڈ ڈھیہ پیا۔",
 	"api-error-noimageinfo": "اپ لوڈ کامیاب تھیا، پر سرور ساکوں فائل بارے کوئی معلومات نہ ݙتی۔",
