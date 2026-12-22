@@ -1,0 +1,24 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-flickrblacklist-summary": "بلیک لسٹ کیتے ورتݨ آلا ID (NSID) ورت کے Flickr URL جانچو۔",
+	"apihelp-flickrblacklist-extended-description": "<var>list</var> اختیار نال ورتݨ تے سارے بلیک لسٹ ID واپس کریندے۔",
+	"apihelp-flickrblacklist-param-url": "جانچݨ آلا Flickr URL۔",
+	"apihelp-flickrblacklist-param-list": "مقرر کرݨ تے مکمل بلیک لسٹ واپس تھیندی ہے۔ $1url نال کٹھے ورتیا کائنی ونڄ سڳدا۔",
+	"apihelp-flickrblacklist-example-1": "URL کوں بلیک لسٹ نال جانچو",
+	"apihelp-flickrblacklist-example-2": "ساری بلیک لسٹ واپس کرو",
+	"apihelp-query+allcampaigns-summary": "ساریاں UploadWizard مہماں گݨو۔",
+	"apihelp-query+allcampaigns-param-enabledonly": "صرف فعال مہمات درج کرو۔",
+	"apihelp-query+allcampaigns-param-limit": "واپس کرݨ کیتے مہماں دی تعداد۔",
+	"apihelp-query+allcampaigns-example-1": "فعال مہمات گݨو",
+	"apihelp-mediadetection-summary": "ݙتی ڳئی filekey نال ظاہر تھیندی اسٹیش شدہ تصویر دے لوگو ہووݨ دا امکان واپس کرو",
+	"apihelp-mediadetection-param-filename": "فائل صفحے دا ناں",
+	"apihelp-mediadetection-param-filekey": "<kbd>stash</kbd> API درخواست توں واپس آیا <var>filekey</var>",
+	"apihelp-mediadetection-example-filename": "ݙتے ڳئے فائل ناں نال ظاہر تھیندی تصویر دے لوگو ہووݨ دا امکان واپس کرو",
+	"apihelp-mediadetection-example-filekey": "ݙتی ڳئی filekey نال ظاہر تھیندی اسٹیش شدہ تصویر دے لوگو ہووݨ دا امکان واپس کرو",
+	"apierror-mediadetection-no-valid-thumbnail": "تصویر کیتے کوئی تھمب نیل موجود کائنی، تاں ایہنوں درجہ بند کنندہ کول بھیڄیا کائنی ونڄ سڳدا",
+	"apierror-mediadetection-invalid-mime-type": "API اینڈ پوائنٹ ایں قسم دی فائل کیتے دستیاب کائنی - اجازت آلیاں قسماں image/jpeg، image/gif، image/png، image/bmp ہن"
+}
