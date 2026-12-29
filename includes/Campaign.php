@@ -14,7 +14,7 @@ use InvalidArgumentException;
 use MediaWiki\Category\Category;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Context\RequestContext;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Interwiki\InterwikiLookup;
 use MediaWiki\Language\Language;
 use MediaWiki\Linker\LinksMigration;
@@ -117,7 +117,7 @@ class Campaign {
 		$this->wanObjectCache = $services->getMainWANObjectCache();
 		$connProvider = $services->getConnectionProvider();
 		$this->dbr = $connProvider->getReplicaDatabase();
-		$this->categoryLinksDbr = $connProvider->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$this->categoryLinksDbr = $connProvider->getReplicaDatabase( VirtualDomains::LINKS );
 		$this->parser = $services->getParser();
 		$this->interwikiLookup = $services->getInterwikiLookup();
 		$wikiPageFactory = $services->getWikiPageFactory();
